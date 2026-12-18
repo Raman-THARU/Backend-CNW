@@ -1,0 +1,64 @@
+<!-- Smart Exam countdown System
+Create and exam countdown system with the following features:
+1. start a 60sec coundtown.
+2.Update the remaining time every second.
+3. Display a warning when 10 seconds remain.
+4.Automatically stop the countdown when time reaches 0.
+5.Display "Time Over!" when the countdown finishes.
+6.Add start, pause and reset buttons. -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Exam Countdown</title>
+
+</head>
+
+<body>
+    <h1>Smart Exam Countdown</h1>
+    <h2 id="timer">60</h2>
+    <p id="msg">Ready to Start?</p>
+
+<button onclick="start()">Start</button>
+<button onclick="pause()">Pause</button>
+<button onclick="reset()">Reset</button>
+
+<script>
+
+let time=60, interval;
+
+function update(){
+    document.getElementById("timer").innerText=time;
+    document.getElementById("msg").innerText=
+    time === 0?"Time Over!":
+    time <= 10?"Warning! Only "+time+" seconds left!":
+    "Exam in Progress";
+}
+
+function start(){
+    if(!interval && time>0){
+    interval=setInterval(()=>{
+    time--;
+    update();
+    if(time===0) pause();
+},1000);
+}
+}
+
+function pause(){
+    clearInterval(interval);
+    interval=null;
+}
+
+function reset(){
+    pause();
+    time=60;
+    document.getElementById("msg").innerText="Ready to Start?";
+    update();
+}
+
+</script>
+</body>
+</html>

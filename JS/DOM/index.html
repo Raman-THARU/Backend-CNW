@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="hello">
+        <h1 class="check" id="check">Hello!</h1>
+        <h1 class="check" id="check1">Data</h1>
+        <script>
+            const heading = document.getElementsByClassName("check") [0];
+            console.log(heading);
+            const heading1 = document.getElementsByClassName("check") [1];
+            console.log(heading1);
+            heading.innerHTML = "<mark>Data</mark>";
+            heading1.textContent = "Data";
+            heading.removeAttribute("id");
+            let data = ["Monitor" , "Keyboard", "Mouse", "Laptop", "Mic", "phone"];
+            console.log(data);
+
+                const ol = document.createElement("ol");
+                ol.type = "1";
+                ol.start = 4
+                for (let i = 0; i< data.length; i++){
+                    const li = document.createElement("li");
+                    li.textContent = data[i];
+                    ol.appendChild(li);
+                }
+                document.getElementById("hello").appendChild(ol);
+
+            // let list = document.createElement("ul");
+            // for (let i = 0; i < data.length; i++) {
+            //     let item = document.createElement("li");
+            //     item.textContent = data[i];
+            //     list.appendChild(item);
+            // }
+            // document.body.appendChild(list);
+
+        </script>
+    </div>
+</body>
+
+</html>

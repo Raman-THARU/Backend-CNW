@@ -1,0 +1,32 @@
+<!-- Local Storage stores data in the browser with no automatic expiration. The data remains even after closing the browser or restarting the computer, until it is manually deleted or cleared.
+
+Key features:
+- Stores approximately 5–10 MB, depending on the browser.
+- Data does not automatically expire.
+- Data is not automatically sent to the server.
+- Stores data as strings.
+Use for dark/light mode preferences, shopping cart data, and saving non-sensitive settings. -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Storage</title>
+</head>
+<body>
+    <form action="">
+        <input type="text" id="name">
+        <input type="text" id="address">
+        <button id="btn">Add</button>
+    </form>
+    <script>
+        document.getElementById("btn").addEventListener("click", (e) =>{
+            e.preventDefault()
+            let name = document.getElementById("name").value;
+            let address = document.getElementById("address").value;
+            localStorage.setItem("data", JSON.stringify({name,address}))
+        })
+    </script>
+</body>
+</html>

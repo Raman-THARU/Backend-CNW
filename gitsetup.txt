@@ -1,0 +1,4 @@
+git -v
+git config --global user.name "Raman-THARU"
+git config --global user.gmail "rc351901@gmail.com"
+git config --global user.password "*********"

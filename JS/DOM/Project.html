@@ -1,0 +1,292 @@
+<!-- form with :name,password,email, required and it should validate, pw length greater than 60, email with @ symbol -->
+<!-- input focus,mouse over,mouse out,single click, double click, when we click, it tracks key.focus, unfocus  -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- <form>
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required><br><br>
+
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required minlength="60"><br><br>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required 
+        pattern="[a-z0-9._%+]+@[a-z0-9.-]+\.[a-z]{2,}"><br><br>
+
+        <input type="submit" value="Submit">
+    </form>
+
+    <script>
+        Selecting the input fields
+
+        const inputs = document.querySelectorAll("input[type='text'], input[type='password'], input[type='email']");
+        
+
+        inputs.forEach(function(input){
+
+            // when the input field is focused
+
+            input.addEventListener("focus", function(){
+                console.log(input.name + "Input active");
+            });
+
+            // when the input field is unfocused
+
+            input.addEventListener("blur", function(){
+                console.log(input.name + "Input blur");
+            });
+
+            // Tracks Key Presses
+            
+            input.addEventListener("keydown", function(event){
+                console.log("Key pressed:" + event.key);
+                
+            });
+        });
+
+        Selecting the submit button
+
+        const submitBtn = document.querySelector("input[type='submit']");
+
+        when mouse enters the submit button
+
+        submitBtn.addEventListener("mouseover", function (){
+            console.log("Mouse hover");
+        });
+
+        when mouse leaves the submit button
+
+        submitBtn.addEventListener("mouseout", function(){
+            console.log("Mouse out");
+        });
+
+        when the submit button is double clicked
+
+        submitBtn.addEventListener("dblclick", function(){
+            console.log("Button double clicked");
+        });
+
+        Selecting the form  
+        const form = document.querySelector("form");
+
+        when the form is submitted
+
+        form.addEventListener("submit", function (event){
+            event.preventDefault();
+            console.log("Form Submitted successfully");
+        });
+    </script> -->
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        form{
+            background: white;
+            width: 100%;
+            max-width: 420px;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        h2{
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        input{
+            width: 100%;
+            padding: 13px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus{
+            border-color: #667eea;
+            box-shadow: 0 0 8px rgba(102, 126, 234, 0.3);
+        }
+
+        input::placeholder{
+            color: #999;
+        }
+
+        button{
+            padding: 12px 18px;
+            border: none;
+            border-radius: 8px;
+            background: #667eea;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover{
+            background: #4c5fd5;
+            transform: translateY(-2px);
+        }
+
+        button:active{
+            transform: scale(0.96);
+        }
+
+        button[type="submit"]{
+            background: #28a745;
+        }
+
+        button[type="submit"]:hover{
+            background: #218838;
+        }
+
+        .button-group{
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .button-group button{
+            flex: 1;
+        }
+
+        #text{
+            margin: 15px 0;
+            font-size: 14px;
+            color: #dc3545;
+            line-height: 1.7;
+        }
+
+        #key{
+            color: #667eea;
+            font-size: 13px;
+            margin-bottom: 12px;
+            text-align: right;
+        }
+
+        @media(max-width:480px) {
+            form {
+                padding: 25px 20px;
+            }
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+    
+    <form id="my form">
+        <p id="key"></p>
+        <p id="text"></p>
+        <input type="text" id="name" placeholder="Enter your name">
+        <br><br>
+        <input type="text" id="email" placeholder="Enter your email">
+        <br><br>
+        <input type="password" id="password" placeholder="Enter your password">
+        <br><br>
+        <div class="button-group">
+            <button id="btn">Click me</button>
+            <button type="submit">Submit</button>
+        </div>
+    </form>
+    <script>
+        const form = document.getElementById("my form");
+        const nameInput = document.getElementById("name"); 
+        const emailInput = document.getElementById("email");
+        const passwordInput = document.getElementById("password");
+        const text = document.getElementById("text");
+        const btn = document.getElementById("btn");
+        btn.addEventListener("click", (e) => {
+            e.preventDefault();
+            text.textContent = "Button clicked";
+        });
+        btn.addEventListener("mouseover", (e) => {
+            e.preventDefault();
+            text.textContent = "Button hovered";
+        });
+        btn.addEventListener("mouseout", (e) => {
+            e.preventDefault();
+            text.textContent = "";
+        });
+        btn.addEventListener("dblclick", (e) => {
+            e.preventDefault();
+            text.textContent = "Button double clicked";
+        });
+        nameInput.addEventListener("input", (e) => {
+            e.preventDefault();
+            text.textContent = e.target.value;
+        });
+        emailInput.addEventListener("focus", (e) => {
+            e.preventDefault();
+            text.textContent = "Input focused";
+        });
+        emailInput.addEventListener("blur", (e) => {
+            e.preventDefault();
+            text.textContent = "Input Blurred";
+        });
+        document.addEventListener("keydown", (e) =>{
+            document.getElementById("key").textContent = e.key;
+        })
+        form.addEventListener("submit", (e) => {
+            e.preventDefault();
+            let name = nameInput.value;
+            let email = emailInput.value;
+            let password = passwordInput.value;
+            let error = false;
+            // let found = 0;
+            // text.innerHTML = "";
+            // for (let i = 0; i<email.length; i++){
+            //     if (email[i] === "@") {
+            //         found += 1;
+            //     }
+            // }
+            if (name === "") {
+                text.innerHTML += "Name is required <br/>";
+                error = true;
+            };
+            if (email === "") {
+                text.innerHTML += "Email is required <br/>";
+                error = true;
+            } else if (!email.includes("@")) {
+                text.innerHTML += "Valid Email is required <br/>";
+                error = true;
+            };
+            // }else if (found !==1) {
+            //     text.innerHTML += "valid Email is required <br/>";
+            // };
+            if (password === "") {
+                text.innerHTML += "Password is required <br/>";
+                error = true;
+            }
+            else if (password.length < 6) {
+                text.innerHTML += "Password must be at least 6 characters long <br/>";
+                error = true;
+            };
+            if (error === false){
+                text.innerHTML += "Form submitted successfully";
+            };
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!-- Session Storage stores data for one browser tab's page session.
+
+Key features:
+- Data remains available when refreshing the page.
+- Data is cleared when the tab or window session ends.
+- Data is not automatically sent to the server.
+- Stores data as strings.
+- Different tabs have separate session storage areas.
+Use for temporary form data, multi-step form progress, and temporary tab-specific information. -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session Storage</title>
+</head>
+<body>
+    <form action="">
+        <input type="text" id="name">
+        <input type="text" id="address">
+        <button id="btn">Add</button>
+    </form>
+    <script>
+        document.getElementById("btn").addEventListener("click", (e) => {
+            e.preventDefault()
+            let name = document.getElementById("name").value;
+            let address = document.getElementById("address").value;
+            sessionStorage.setItem("data", JSON.stringify({name,address}))
+        })
+    </script>
+</body>
+</html>

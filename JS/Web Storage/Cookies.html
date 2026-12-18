@@ -1,0 +1,38 @@
+<!-- Cookies are small pieces of data stored in the browser. They are commonly used for authentication, remembering preferences, and tracking user sessions. 
+
+Key features:
+- Can have an expiration date.
+- Automatically sent to the server with matching HTTP requests (subject to cookie rules).
+- Usually limited to around 4 KB per cookie.
+- Can be configured with security options such as HttpOnly, Secure,and SameSite.
+Use for login sessions, authentication tokens (with appropriate security settings), and remembering consent preferences. -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookies</title>
+</head>
+<body>
+    <form action="">
+        <input type="text" id="name">
+        <input type="text" id="address">
+        <button id="btn">Add</button>
+    </form>
+    <script>
+        document.getElementById("btn").addEventListener("click", (e) => {
+            e.preventDefault()
+            let name = document.getElementById("name").value;
+            let address = document.getElementById("address").value;
+            cookieStore("data", JSON.stringify({ name,address }), 7)
+        })
+        function cookieStore(name, value, days) {
+            const d = new Date()
+            d.setTime(d.getTime() + days * 24 * 60 * 60 * 1000)
+            let expires = "expires=" + d.toUTCString();
+            document.cookie = `${name}=${value};${expires};path=/`
+        }
+    </script>
+</body>
+</html>
