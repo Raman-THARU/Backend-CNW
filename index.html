@@ -1,0 +1,66 @@
+<!-- Git commands – Notes and explanations
+1. Basic Git commands
+
+Command	What it does
+clear	Clears the terminal screen.
+history	Displays previously executed terminal commands.
+git status	Shows the current state of your Git repository, including modified, staged and untracked files.
+git log	Displays the commit history of your repository.
+
+2. Adding files to Git
+Command	What it does
+
+git add .	Adds all new and modified files in the current directory to the staging area.
+git add index.html	Adds only index.html to the staging area.
+
+Example:
+git add .
+git status
+
+
+This stages your changes and lets you check which files are ready to commit.
+3. Removing files from Git tracking
+Command	What it does
+
+git rm -r --cached .	Removes all files from Git tracking while keeping the files on your computer.
+git rm -r --cached index.html	Removes index.html from Git tracking but keeps the local file.
+Important: These commands are useful when you accidentally tracked files that should be ignored through .gitignore.
+4. Saving changes (Commit)
+Command	What it does
+"git commit -m ""update"""	Saves staged changes as a commit with the message update.
+"git commit -m ""check"""	Saves staged changes with the message check.
+Example:
+git add .
+git commit -m "Updated homepage"
+
+
+A commit creates a snapshot of your staged changes.
+5. Uploading changes to GitHub
+Command	What it does
+
+git push origin master	Uploads your local commits to the master branch on the remote repository named origin.
+git push origin master --force	Forcefully updates the remote master branch to match your local branch history.
+Be careful
+--force can overwrite commits on GitHub and remove other people's changes. Prefer --force-with-lease when a force push is genuinely necessary.
+
+6. Undoing previous commits
+Command	What it does
+
+git reset --hard HEAD~1	Moves the current branch back one commit and discards changes in the working directory and staging area.
+Understanding the command:
+- HEAD = Your current commit.
+- ~1 = One commit before the current commit.
+- --hard = Resets the staging area and working files too.
+Warning
+This can permanently discard uncommitted work. Use it carefully.
+
+7. Incorrect or incomplete commands from your history
+These appeared in your screenshot:
+Command you tried	Explanation / correction
+
+git -r --cached	Invalid command.
+git rm --cached	Incomplete without a file path or ..
+git rm -r --cached	Incomplete without a file path or ..
+git reset --hard HEAD-1	Incorrect syntax. Use HEAD~1.
+git reset --hard HEAD ~ 1	Incorrect spacing. Use HEAD~1.
+cleat	Typo. Correct command: clear. -->
